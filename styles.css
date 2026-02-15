@@ -1,0 +1,133 @@
+:root {
+  color-scheme: dark;
+  --bg: #0e1117;
+  --panel: #161b22;
+  --border: #30363d;
+  --text: #c9d1d9;
+  --accent: #58a6ff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+  background: radial-gradient(circle at 20% 20%, #1f2937, #0b0f16 65%);
+  color: var(--text);
+}
+
+.layout {
+  max-width: 1100px;
+  margin: 24px auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 20px;
+  padding: 0 16px;
+}
+
+.panel {
+  background: rgba(22, 27, 34, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+h1, h2 { margin: 0; }
+h1 { font-size: 1.8rem; color: #fff; }
+h2 { font-size: 1rem; color: #9ecbff; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(80px, 1fr));
+  gap: 10px;
+}
+.stat-grid div {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 8px;
+}
+.stat-grid span {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+.stat-grid strong {
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.box {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.controls ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+.board-wrap {
+  position: relative;
+  padding: 10px;
+  background: rgba(13, 17, 23, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+#board {
+  display: block;
+  background: #04070c;
+  border: 1px solid #2a2f37;
+}
+
+#hold, #next {
+  display: block;
+  margin-top: 8px;
+  background: #04070c;
+  border: 1px solid #2a2f37;
+}
+
+.overlay {
+  position: absolute;
+  inset: 10px;
+  background: rgba(0, 0, 0, 0.65);
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.hidden { display: none; }
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+input, button {
+  margin-top: 6px;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #111826;
+  color: var(--text);
+  padding: 8px;
+}
+button {
+  cursor: pointer;
+  background: #1f6feb;
+  border: none;
+  color: #fff;
+  font-weight: 600;
+}
+button:hover { filter: brightness(1.08); }
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  .board-wrap { justify-self: center; }
+}
