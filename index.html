@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>俄罗斯方块 - 完整版</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="panel left">
+      <h1>俄罗斯方块</h1>
+      <div class="stat-grid">
+        <div><span>分数</span><strong id="score">0</strong></div>
+        <div><span>等级</span><strong id="level">1</strong></div>
+        <div><span>消行</span><strong id="lines">0</strong></div>
+        <div><span>目标</span><strong id="goal">10</strong></div>
+      </div>
+
+      <div class="box">
+        <h2>暂存 (Hold)</h2>
+        <canvas id="hold" width="120" height="120"></canvas>
+      </div>
+
+      <div class="box controls">
+        <h2>操作说明</h2>
+        <ul>
+          <li>← →：左右移动</li>
+          <li>↓：软降</li>
+          <li>空格：硬降</li>
+          <li>Z / ↑：逆时针 / 顺时针旋转</li>
+          <li>C：暂存方块</li>
+          <li>P：暂停</li>
+          <li>R：重新开始</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="board-wrap">
+      <canvas id="board" width="300" height="600"></canvas>
+      <div id="overlay" class="overlay hidden">
+        <h2 id="overlay-title">暂停</h2>
+        <p id="overlay-sub">按 P 继续</p>
+      </div>
+    </section>
+
+    <section class="panel right">
+      <div class="box">
+        <h2>下一个</h2>
+        <canvas id="next" width="120" height="360"></canvas>
+      </div>
+
+      <div class="box">
+        <h2>设置</h2>
+        <label>
+          起始等级
+          <input id="start-level" type="number" min="1" max="20" value="1" />
+        </label>
+        <label>
+          阴影方块
+          <input id="ghost-toggle" type="checkbox" checked />
+        </label>
+        <button id="new-game">应用并开始新游戏</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
